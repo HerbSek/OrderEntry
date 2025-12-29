@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Order Details - OrderFlow JSF</title>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Order Details</h1>
+
+        <!-- Order Information Section -->
+        <div class="info-section">
+            <h2>Order Information</h2>
+            <div class="info-row">
+                <span class="info-label">Order ID:</span>
+                <span class="info-value">#{orderDetailsBean.order.id}</span>
+            </div>
+        </div>
+
+        <!-- Customer Information Section -->
+        <div class="info-section">
+            <h2>Customer Information</h2>
+            <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value">#{orderDetailsBean.order.customer.name}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">#{orderDetailsBean.order.customer.email}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">#{orderDetailsBean.order.customer.phone}</span>
+            </div>
+        </div>
+
+        <!-- Line Items Section -->
+        <h2>Line Items</h2>
+        <h:form>
+            <h:dataTable var="lineItem" value="#{orderDetailsBean.order.lineItems}" 
+                        rendered="#{not empty orderDetailsBean.order.lineItems}"
+                        styleClass="table">
+                
+                <h:column>
+                    <f:facet name="header">Product</f:facet>
+                    #{lineItem.product.name}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Product ID</f:facet>
+                    #{lineItem.product.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Quantity</f:facet>
+                    #{lineItem.quantity}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Unit Price</f:facet>
+                    $#{lineItem.product.price}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Subtotal</f:facet>
+                    $#{lineItem.quantity * lineItem.product.price}
+                </h:column>
+
+            </h:dataTable>
+        </h:form>
+
+        <!-- No Items Message -->
+        <div class="no-items" rendered="#{empty orderDetailsBean.order.lineItems}">
+            <p>No line items found for this order.</p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="button-group">
+            <h:link outcome="orders" value="Back to Orders" styleClass="btn btn-secondary"/>
+            <h:link outcome="order-form" value="Edit Order" styleClass="btn btn-primary">
+                <f:param name="orderId" value="#{orderDetailsBean.order.id}"/>
+            </h:link>
+        </div>
+    </div>
+</h:body>
+
+</html>

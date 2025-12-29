@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Customers - OrderFlow JSF</title>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Customers</h1>
+        
+        <div class="button-group">
+            <h:link outcome="customer-form" value="Add New Customer" styleClass="btn btn-success"/>
+        </div>
+
+        <!-- Customers Table -->
+        <h:form>
+            <h:dataTable var="customer" value="#{customerBean.allCustomers}" 
+                        rendered="#{not empty customerBean.allCustomers}"
+                        styleClass="table">
+                
+                <h:column>
+                    <f:facet name="header">Customer ID</f:facet>
+                    #{customer.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Name</f:facet>
+                    #{customer.name}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Email</f:facet>
+                    #{customer.email}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Phone</f:facet>
+                    #{customer.phone}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Actions</f:facet>
+                    <div class="action-buttons">
+                        <h:link outcome="customer-form" value="Edit" styleClass="btn btn-primary">
+                            <f:param name="customerId" value="#{customer.id}"/>
+                        </h:link>
+                        <h:commandButton action="#{customerBean.deleteCustomer(customer.id)}" 
+                                       value="Delete" 
+                                       styleClass="btn btn-danger"
+                                       onclick="return confirm('Are you sure you want to delete this customer?');"/>
+                    </div>
+                </h:column>
+             
+            </h:dataTable>
+        </h:form>
+
+        <!-- No Customers Message -->
+        <h:panelGroup rendered="#{empty customerBean.allCustomers}" styleClass="no-orders">
+            <p>No customers found. 
+                <h:link value="Add a new customer" outcome="customer-form"/>
+            </p>
+        </h:panelGroup>
+
+
+        <!-- Navigation -->
+        <div class="button-group" style="margin-top: 30px;">
+            <h:link outcome="index" value="Back to Home" styleClass="btn btn-secondary"/>
+        </div>
+    </div>
+    
+    <h:messages />
+</h:body>
+
+</html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>OrderFlow JSF - Order Entry System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body class="landing">
+    <div class="landing-container">
+        <h1>OrderFlow JSF</h1>
+        <p class="subtitle">Order Entry System</p>
+
+        <div class="description">
+            <p>Welcome to OrderFlow JSF, a modern and user-friendly order management system. 
+            Manage your orders, customers, and products with ease using our intuitive interface.</p>
+        </div>
+
+        <div class="features">
+            <h3>Core Features</h3>
+            <ul>
+                <li>Manage customers and contact information</li>
+                <li>Manage product catalog and inventory</li>
+                <li>Browse and manage all orders</li>
+                <li>Create new orders with multiple line items</li>
+                <li>View detailed order information</li>
+                <li>Edit and update existing orders</li>
+                <li>Track customer information and orders</li>
+            </ul>
+        </div>
+
+        <div class="landing-button-group">
+            <h:link outcome="customers" value="Manage Customers" styleClass="btn btn-primary"/>
+            <h:link outcome="products" value="Manage Products" styleClass="btn btn-primary"/>
+            <h:link outcome="orders" value="View Orders" styleClass="btn btn-primary"/>
+            <h:link outcome="order-form" value="Create Order" styleClass="btn btn-secondary"/>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 OrderFlow JSF System. Built with Jakarta EE 10 and JSF.</p>
+        </div>
+    </div>
+</h:body>
+
+</html>

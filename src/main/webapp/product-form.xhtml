@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Product Form - OrderFlow JSF</title>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>#{productFormBean.editMode ? 'Edit Product' : 'Add New Product'}</h1>
+
+        <h:form>
+            <div class="form-section">
+                <h2>Product Information</h2>
+                
+                <div class="form-group">
+                    <label>
+                        Name <span class="required">*</span>
+                    </label>
+                    <h:inputText id="nameInput" value="#{productFormBean.product.name}"
+                                 required="true"
+                                 requiredMessage="Product name is required"/>
+                    <h:message for="nameInput" errorClass="error-message"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <h:inputText id="categoryInput" value="#{productFormBean.product.category}"/>
+                    <h:message for="categoryInput" errorClass="error-message"/>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Price <span class="required">*</span>
+                    </label>
+                    <h:inputText id="priceInput" value="#{productFormBean.product.price}"
+                                 type="number"
+                                 step="0.01"
+                                 required="true"
+                                 requiredMessage="Price is required"
+                                 validatorMessage="Price must be greater than 0">
+                        <f:convertNumber type="currency"/>
+                    </h:inputText>
+                    <h:message for="priceInput" errorClass="error-message"/>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        Stock <span class="required">*</span>
+                    </label>
+                    <h:inputText id="stockInput" value="#{productFormBean.product.stock}"
+                                 type="number"
+                                 required="true"
+                                 requiredMessage="Stock is required"
+                                 validatorMessage="Stock must be a positive number">
+                        <f:validateLongRange minimum="0"/>
+                    </h:inputText>
+                    <h:message for="stockInput" errorClass="error-message"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <h:inputTextarea id="descriptionInput" value="#{productFormBean.product.description}"
+                                     style="height: 100px;"/>
+                    <h:message for="descriptionInput" errorClass="error-message"/>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <h:commandButton action="#{productFormBean.saveProduct}" 
+                               value="#{productFormBean.editMode ? 'Update Product' : 'Add Product'}" 
+                               styleClass="btn btn-success"/>
+                <h:link outcome="products" value="Cancel" styleClass="btn btn-secondary"/>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+
+</html>

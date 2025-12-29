@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Order Form - OrderFlow JSF</title>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Order</h1>
+
+        <h:form>
+            <!-- Customer Section -->
+            <div class="form-section">
+                <h2>Customer Information</h2>
+                <div class="form-group">
+                    <label for="customerSelect">Select Customer <span class="required">*</span></label>
+                    <h:selectOneMenu id="customerSelect" value="" required="true" requiredMessage="Customer is required">
+                        <f:selectItem itemValue="" itemLabel="-- Select a Customer --"/>
+                        <!-- Sample items for frontend -->
+                        <f:selectItem itemValue="customer1" itemLabel="Customer 1"/>
+                        <f:selectItem itemValue="customer2" itemLabel="Customer 2"/>
+                    </h:selectOneMenu>
+                    <h:message for="customerSelect" styleClass="error-message"/>
+                </div>
+            </div>
+
+            <!-- Line Items Section -->
+            <div class="form-section">
+                <h2>Line Items</h2>
+
+                <!-- Existing Line Items Table -->
+                <h:dataTable var="lineItem" value="#{null}" styleClass="line-items-table" rendered="false">
+                    <h:column>
+                        <f:facet name="header">Product</f:facet>
+                        #{lineItem.product}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Quantity</f:facet>
+                        #{lineItem.quantity}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="Remove" styleClass="remove-btn" onclick="return confirm('Remove this item?');"/>
+                    </h:column>
+                </h:dataTable>
+
+                <!-- No Items Message -->
+                <div class="no-items" rendered="true">
+                    <p>No line items added yet. Add items below.</p>
+                </div>
+
+                <!-- Add New Line Item -->
+                <h3>Add New Line Item</h3>
+
+                <div class="form-group">
+                    <label for="productSelect">Product <span class="required">*</span></label>
+                    <h:selectOneMenu id="productSelect" value="" required="true" requiredMessage="Product is required">
+                        <f:selectItem itemValue="" itemLabel="-- Select a Product --"/>
+                        <f:selectItem itemValue="product1" itemLabel="Product 1"/>
+                        <f:selectItem itemValue="product2" itemLabel="Product 2"/>
+                    </h:selectOneMenu>
+                    <h:message for="productSelect" styleClass="error-message"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantityInput">Quantity <span class="required">*</span></label>
+                    <h:inputText id="quantityInput" value="" type="number" min="1" required="true"
+                                 requiredMessage="Quantity is required" validatorMessage="Quantity must be a positive number">
+                        <f:validateLongRange minimum="1"/>
+                    </h:inputText>
+                    <h:message for="quantityInput" styleClass="error-message"/>
+                </div>
+
+                <h:commandButton value="Add Item to Order" styleClass="add-item-btn"/>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <h:commandButton value="Create" styleClass="btn btn-success"/>
+                <h:link outcome="orders" value="Cancel" styleClass="btn btn-secondary"/>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

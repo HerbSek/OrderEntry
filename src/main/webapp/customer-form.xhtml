@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Customer Form - OrderFlow JSF</title>
+    <link rel="stylesheet" href="styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Add New Customer</h1>
+
+        <h:form>
+            <h:inputHidden value="#{customerBean.c.id}"/>
+            <div class="form-section">
+                <h2>Customer Information</h2>
+                
+                <div class="form-group">
+                    <label>
+                        Name <span class="required">*</span>
+                    </label>
+                    <h:inputText id="nameInput" value="#{customerBean.c.name}"
+                                 required="true"
+                                 requiredMessage="Name is required"/>
+                   
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <h:inputText id="emailInput" value="#{customerBean.c.email}"
+                                 type="email"/>
+                   
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <h:inputText id="phoneInput" value="#{customerBean.c.phone}"
+                                 type="tel"/>
+                    
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <h:inputTextarea id="addressInput" value="#{customerBean.c.address}"
+                                     style="height: 100px;"/>
+                   
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <h:commandButton action="#{customerBean.createCustomer()}" 
+                                 value="#{customerBean.c.id == null ? 'Create' : 'Update'}" 
+                               styleClass="btn btn-success"/>
+                <h:link outcome="customers" value="Cancel" styleClass="btn btn-secondary"/>
+            </div>
+        </h:form>
+    </div>
+    <h:messages />
+</h:body>
+
+</html>
