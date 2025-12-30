@@ -20,6 +20,7 @@
 
         <!-- Customers Table -->
         <h:form>
+            <h:inputHidden value="#{customerBean.c.id}"/>
             <h:dataTable var="customer" value="#{customerBean.allCustomers}" 
                         rendered="#{not empty customerBean.allCustomers}"
                         styleClass="table">

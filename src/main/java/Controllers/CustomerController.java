@@ -10,6 +10,7 @@ import jakarta.annotation.*;
 import jakarta.enterprise.context.*;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.*;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import java.io.IOException;
@@ -20,7 +21,7 @@ import java.util.List;
  *
  * @author sekpe
  */
-@RequestScoped
+@ViewScoped
 @Named("customerBean")
 public class CustomerController implements Serializable{
     
@@ -28,15 +29,25 @@ public class CustomerController implements Serializable{
     OrderEntryService cs;
     // Customer object here.
     Customer c;
-    FacesContext context = FacesContext.getCurrentInstance();
+   
     
    // private String customerId;
     
     List<Customer> allCustomers;
+    
+    private String checkEmail;
 
+    public String getCheckEmail() {
+        return checkEmail;
+    }
+
+    public void setCheckEmail(String checkEmail) {
+        this.checkEmail = checkEmail;
+    }
     
     @PostConstruct
     public void init(){
+         FacesContext context = FacesContext.getCurrentInstance();
          String id = context.getExternalContext()
                 .getRequestParameterMap()
                 .get("customerId");
@@ -61,23 +72,31 @@ public class CustomerController implements Serializable{
         this.allCustomers = allCustomers;
     }
     
-    public void createCustomer() throws IOException{
-       Customer check = cs.checkEmail(c.getEmail());
-       if(check == null){
-         cs.createCustomer(c);
-         context.addMessage(null,new FacesMessage(FacesMessage.SEVERITY_INFO,"Customer "+ c.getName() + "Created!", null));
-         context.getExternalContext().redirect("customers.xhtml");
-       }
-       else{
-           cs.updateCustomer(c);
-           context.addMessage(null,new FacesMessage(FacesMessage.SEVERITY_INFO,"Customer Updated", null));
-           context.getExternalContext().redirect("customers.xhtml");
-       }   
+   public String createCustomer() throws IOException {
+    FacesContext context = FacesContext.getCurrentInstance();
+    
+    if (c.getId() == null) { // New customer
+        // Check if email already exists
+        Customer check = cs.checkEmail(c.getEmail());
+        if (check != null) {
+            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Customer already exists", null));
+            return null;
+        }
+        cs.createCustomer(c);
+        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Customer " + c.getName() + " created!", null));
+    } else {
+        // Existing customer → update
+        cs.updateCustomer(c);
+        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Customer " + c.getName() + " updated!", null));
     }
 
-    public void deleteCustomer(Long id) throws IOException{
+    return "customers?faces-redirect=true";
+}
+
+
+    public String deleteCustomer(Long id) throws IOException{
         cs.deleteCustomer(id);
-        context.getExternalContext().redirect("customers.xhtml");
+        return "customers?faces-redirect=true";
     }
     
     public OrderEntryService getCs() {
@@ -95,15 +114,6 @@ public class CustomerController implements Serializable{
     public void setC(Customer c) {
         this.c = c;
     }
-
-    public FacesContext getContext() {
-        return context;
-    }
-
-    public void setContext(FacesContext context) {
-        this.context = context;
-    }
-    
   
     
     

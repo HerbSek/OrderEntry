@@ -20,11 +20,17 @@
                 <h2>Customer Information</h2>
                 <div class="form-group">
                     <label for="customerSelect">Select Customer <span class="required">*</span></label>
-                    <h:selectOneMenu id="customerSelect" value="" required="true" requiredMessage="Customer is required">
-                        <f:selectItem itemValue="" itemLabel="-- Select a Customer --"/>
-                        <!-- Sample items for frontend -->
-                        <f:selectItem itemValue="customer1" itemLabel="Customer 1"/>
-                        <f:selectItem itemValue="customer2" itemLabel="Customer 2"/>
+                    <h:selectOneMenu id="customerSelect" 
+                 value="#{OrderBean.order.customer.id}" 
+                 required="true" 
+                 requiredMessage="Customer is required">
+
+                    <f:selectItem itemLabel="-- Select a Customer --" itemValue="" />
+
+                    <f:selectItems value="#{customerBean.allCustomers}" 
+                                   var="cust" 
+                                   itemValue="#{cust.id}" 
+                                   itemLabel="#{cust.name}" />
                     </h:selectOneMenu>
                     <h:message for="customerSelect" styleClass="error-message"/>
                 </div>
@@ -38,7 +44,7 @@
                 <h:dataTable var="lineItem" value="#{null}" styleClass="line-items-table" rendered="false">
                     <h:column>
                         <f:facet name="header">Product</f:facet>
-                        #{lineItem.product}
+                        #{null}
                     </h:column>
                     <h:column>
                         <f:facet name="header">Quantity</f:facet>
@@ -70,7 +76,7 @@
 
                 <div class="form-group">
                     <label for="quantityInput">Quantity <span class="required">*</span></label>
-                    <h:inputText id="quantityInput" value="" type="number" min="1" required="true"
+                    <h:inputText id="quantityInput" value="" type="number" required="true"
                                  requiredMessage="Quantity is required" validatorMessage="Quantity must be a positive number">
                         <f:validateLongRange minimum="1"/>
                     </h:inputText>
@@ -82,7 +88,7 @@
 
             <!-- Action Buttons -->
             <div class="button-group">
-                <h:commandButton value="Create" styleClass="btn btn-success"/>
+                <h:commandButton value="Create" action="#{OrderBean.createOrder}" styleClass="btn btn-success"/>
                 <h:link outcome="orders" value="Cancel" styleClass="btn btn-secondary"/>
             </div>
         </h:form>

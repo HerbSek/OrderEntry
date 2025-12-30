@@ -6,6 +6,7 @@ package Entities;
 import jakarta.persistence.*;
 
 import jakarta.persistence.Entity;
+import java.util.List;
 
 /**
  *
@@ -28,8 +29,19 @@ public class Customer {
     @Column
     private String address;
 
-    @Column
+    @Column(unique = true, nullable = false)
     private String email;
+
+    public List<Order> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(List<Order> orders) {
+        this.orders = orders;
+    }
+    
+    @OneToMany(mappedBy = "customer")
+    private List<Order> orders;
 
     public String getEmail() {
         return email;

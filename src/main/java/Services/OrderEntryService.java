@@ -5,6 +5,7 @@
 package Services;
 
 import Entities.Customer;
+import Entities.*;
 import jakarta.enterprise.context.*;
 import jakarta.persistence.*;
 import jakarta.transaction.Transactional;
@@ -20,10 +21,13 @@ import java.util.List;
 public class OrderEntryService {
     
     @PersistenceContext
-    EntityManager cm;
+    EntityManager cm;  // for customers 
+    
+    @PersistenceContext
+    EntityManager om; // for orders 
     
     
-    // Create customer 
+    // Customer queries (cm)/////////////////////////////////////////// 
     @Transactional
     public void createCustomer(Customer customer){
         try{
@@ -34,7 +38,6 @@ public class OrderEntryService {
          System.out.println("Error :"+ e);
         }
     }
-    
     @Transactional
     public void updateCustomer(Customer customer){
      cm.merge(customer);
@@ -51,7 +54,6 @@ public class OrderEntryService {
         return null;
         }
     }
-    
     // checking email
   public Customer checkEmail(String email){
       try{
@@ -87,4 +89,73 @@ public class OrderEntryService {
        System.out.println("User does not exist!");
       }
  }
+ 
+ 
+ 
+ 
+ // Order queries (om) ///////////////////////////////////////////
+ @Transactional
+ public void createOrder(Order order){
+     try{
+     om.persist(order);
+     om.flush();
+     }
+     catch(Exception e){
+         System.out.println(e);
+     }
+ }
+ 
+ public Order checkOrderId(Long id){
+    try{
+    Order query = om.find(Order.class, id);
+    return query;
+    }
+    catch(Exception e){
+     System.out.println(e);
+     return null;
+    }
+    
 }
+ @Transactional
+ public void updateOrder(Long id){
+     try{
+      Order myOrder = checkOrderId(id);
+      om.merge(myOrder);
+     }
+     catch(Exception e){
+     System.out.println(e);
+     }  
+    } 
+ 
+  @Transactional
+     public void deleteOrder(Order order){
+         om.remove(order);
+     }
+     
+     
+     
+ public List<Order> getAllOrders(){
+      List<Order> getOrders = om.createQuery("SELECT u from Order u", Order.class)
+                                .getResultList();
+      
+      return getOrders;
+ }
+ 
+ 
+  public Order getOrder(Long id){
+     Order getOrder = om.createQuery("SELECT u from Order u WHERE u.id = :id", Order.class)
+                                .setParameter("id", id)
+                                .getSingleResult();
+      
+      return getOrder;
+ }
+ }
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+
